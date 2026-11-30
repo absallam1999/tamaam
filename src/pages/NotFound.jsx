@@ -18,23 +18,22 @@ const NotFound = () => {
 
   const dir = isRTL ? "rtl" : "ltr";
 
-  const chassisColor = darkMode ? "#f4f4f5" : "#09090b";
-  const innerMechanicalColor = darkMode ? "#3f3f46" : "#a1a1aa";
-  const tireColor = darkMode ? "#18181b" : "#27272a";
-  const rimColor = darkMode ? "#52525b" : "#d4d4d8";
-
   return (
     <div
+      dir={dir}
+      className="nf-root"
       style={{
-        minHeight: "100vh",
+        minHeight: "100dvh",
+        width: "100%",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        borderRadius: "2rem",
+        borderRadius: "clamp(0px, 2vw, 2rem)",
         transition: "background-color 0.5s ease",
         overflow: "hidden",
-        padding: "16px",
+        padding: "clamp(12px, 3vw, 24px)",
         position: "relative",
+        boxSizing: "border-box",
       }}
     >
       {/* Ambient Background Glows */}
@@ -43,8 +42,8 @@ const NotFound = () => {
           position: "absolute",
           top: "-15%",
           left: "-15%",
-          width: "600px",
-          height: "600px",
+          width: "clamp(260px, 55vw, 600px)",
+          height: "clamp(260px, 55vw, 600px)",
           borderRadius: "50%",
           background: darkMode
             ? "radial-gradient(circle, rgba(34,197,94,0.06) 0%, transparent 70%)"
@@ -57,8 +56,8 @@ const NotFound = () => {
           position: "absolute",
           bottom: "-15%",
           right: "-15%",
-          width: "500px",
-          height: "500px",
+          width: "clamp(220px, 48vw, 500px)",
+          height: "clamp(220px, 48vw, 500px)",
           borderRadius: "50%",
           background: darkMode
             ? "radial-gradient(circle, rgba(239,68,68,0.04) 0%, transparent 70%)"
@@ -68,61 +67,18 @@ const NotFound = () => {
       />
 
       {/* Main Container */}
-      <div
-        style={{
-          position: "relative",
-          width: "100%",
-          maxWidth: "1100px",
-          margin: "0 auto",
-          padding: "48px 24px",
-          zIndex: 10,
-        }}
-      >
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-            gap: "56px",
-            alignItems: "center",
-          }}
-        >
+      <div className="nf-container">
+        <div className="nf-grid">
           {/* Illustration Side */}
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              width: "100%",
-              order: isRTL ? 2 : 1,
-            }}
-          >
-            <div
-              style={{
-                position: "relative",
-                width: "100%",
-                maxWidth: "360px",
-                aspectRatio: "1 / 1",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
+          <div className="nf-illustration-col">
+            <div className="nf-illustration-box">
               {/* Giant 404 Shadow Text */}
               <div
+                className="nf-watermark"
                 style={{
-                  position: "absolute",
-                  top: "50%",
-                  left: "50%",
-                  transform: "translate(-50%, -50%)",
-                  fontSize: "clamp(100px, 24vw, 320px)",
-                  fontWeight: 900,
                   color: darkMode
                     ? "rgba(34,197,94,0.04)"
                     : "rgba(34,197,94,0.05)",
-                  lineHeight: 1,
-                  letterSpacing: "-6px",
-                  userSelect: "none",
-                  pointerEvents: "none",
-                  fontFamily: "system-ui, -apple-system, sans-serif",
                 }}
               >
                 404
@@ -138,12 +94,13 @@ const NotFound = () => {
                 }}
               >
                 <svg
-                  width="100%"
-                  height="auto"
                   viewBox="0 0 220 160"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   style={{
+                    width: "100%",
+                    height: "auto",
+                    display: "block",
                     filter: darkMode
                       ? "drop-shadow(0 16px 24px rgba(0,0,0,0.4))"
                       : "drop-shadow(0 16px 24px rgba(0,0,0,0.08))",
@@ -153,7 +110,7 @@ const NotFound = () => {
                   <ellipse
                     cx="110"
                     cy="148"
-                    r="85"
+                    rx="85"
                     ry="4"
                     fill={darkMode ? "rgba(0,0,0,0.4)" : "rgba(0,0,0,0.08)"}
                   />
@@ -456,25 +413,13 @@ const NotFound = () => {
           </div>
 
           {/* Content Side */}
-          <div
-            style={{
-              textAlign: isRTL ? "right" : "left",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              height: "100%",
-              order: isRTL ? 1 : 2,
-            }}
-          >
+          <div className="nf-content-col">
             {/* Title */}
             <h1
+              className="nf-title"
               style={{
-                fontSize: "clamp(44px, 6vw, 64px)",
-                fontWeight: 800,
                 color: darkMode ? "#ffffff" : "#09090b",
                 letterSpacing: isRTL ? "0" : "-0.03em",
-                lineHeight: 1.05,
-                marginBottom: "16px",
               }}
             >
               {t("notFound.title")}
@@ -482,11 +427,9 @@ const NotFound = () => {
 
             {/* Subtitle */}
             <p
+              className="nf-subtitle"
               style={{
-                fontSize: "clamp(18px, 2vw, 22px)",
-                fontWeight: 700,
                 color: darkMode ? "#d4d4d8" : "#3f3f46",
-                marginBottom: "12px",
               }}
             >
               {t("notFound.subtitle")}
@@ -494,36 +437,21 @@ const NotFound = () => {
 
             {/* Description */}
             <p
+              className="nf-description"
               style={{
-                fontSize: "15px",
                 color: darkMode ? "#a1a1aa" : "#71717a",
-                lineHeight: 1.7,
-                marginBottom: "40px",
-                maxWidth: "440px",
-                fontWeight: 400,
               }}
             >
               {t("notFound.description")}
             </p>
 
             {/* Action Buttons */}
-            <div
-              style={{
-                display: "flex",
-                gap: "14px",
-                flexWrap: "wrap",
-                direction: dir,
-              }}
-            >
+            <div className="nf-actions" style={{ direction: dir }}>
               <button
+                type="button"
+                className="nf-btn"
                 onClick={() => window.history.back()}
                 style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "10px",
-                  padding: "16px 32px",
-                  borderRadius: "16px",
                   backgroundColor: darkMode
                     ? "rgba(255,255,255,0.05)"
                     : "#ffffff",
@@ -532,12 +460,6 @@ const NotFound = () => {
                     ? "1px solid rgba(255,255,255,0.1)"
                     : "1px solid rgba(0,0,0,0.08)",
                   boxShadow: darkMode ? "none" : "0 4px 12px rgba(0,0,0,0.03)",
-                  fontSize: "15px",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  transition: "all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)",
-                  flex: "1 1 auto",
-                  minWidth: "160px",
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = "translateY(-3px)";
@@ -562,21 +484,11 @@ const NotFound = () => {
 
               <Link
                 to="/"
+                className="nf-btn"
                 style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: "10px",
-                  padding: "16px 32px",
-                  borderRadius: "16px",
                   backgroundColor: "var(--accent-500, #22c55e)",
                   color: "#ffffff",
                   textDecoration: "none",
-                  fontSize: "15px",
-                  fontWeight: 600,
-                  transition: "all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1)",
-                  flex: "1 1 auto",
-                  minWidth: "160px",
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = "translateY(-3px)";
@@ -597,12 +509,154 @@ const NotFound = () => {
         </div>
       </div>
 
-      {/* Ambient Animations */}
+      {/* Responsive & Ambient Styles */}
       <style>
         {`
+          .nf-root *,
+          .nf-root *::before,
+          .nf-root *::after {
+            box-sizing: border-box;
+          }
+
+          .nf-container {
+            position: relative;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: clamp(20px, 4vw, 48px) clamp(12px, 3vw, 24px);
+            z-index: 10;
+          }
+
+          .nf-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: clamp(28px, 5vw, 56px);
+            align-items: center;
+          }
+
+          .nf-illustration-col {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            min-width: 0;
+          }
+
+          .nf-illustration-box {
+            position: relative;
+            width: 100%;
+            max-width: clamp(230px, 72vw, 360px);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+
+          .nf-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(96px, 22vw, 190px);
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -6px;
+            user-select: none;
+            pointer-events: none;
+            font-family: system-ui, -apple-system, sans-serif;
+            white-space: nowrap;
+          }
+
+          .nf-content-col {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-width: 0;
+            width: 100%;
+          }
+
+          .nf-title {
+            font-size: clamp(30px, 5.5vw, 64px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 0 0 clamp(10px, 2vw, 16px) 0;
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+          }
+
+          .nf-subtitle {
+            font-size: clamp(16px, 2.2vw, 22px);
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 0 0 clamp(8px, 1.5vw, 12px) 0;
+            max-width: 100%;
+            overflow-wrap: break-word;
+          }
+
+          .nf-description {
+            font-size: clamp(14px, 1.6vw, 15px);
+            line-height: 1.7;
+            margin: 0 0 clamp(24px, 4vw, 40px) 0;
+            max-width: 440px;
+            width: 100%;
+            font-weight: 400;
+            overflow-wrap: break-word;
+          }
+
+          .nf-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 440px;
+            justify-content: center;
+          }
+
+          .nf-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: clamp(13px, 2.4vw, 16px) clamp(18px, 3vw, 32px);
+            border-radius: 16px;
+            font-size: clamp(14px, 1.5vw, 15px);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            flex: 1 1 160px;
+            min-width: min(160px, 100%);
+            white-space: nowrap;
+          }
+
+          @media (min-width: 768px) {
+            .nf-grid {
+              grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            }
+
+            .nf-content-col {
+              align-items: flex-start;
+              text-align: start;
+            }
+
+            .nf-actions {
+              justify-content: flex-start;
+            }
+          }
+
           @keyframes floatUpDown {
             0%, 100% { transform: translateY(0) scale(1); }
             50% { transform: translateY(-16px) scale(1.05); }
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .nf-illustration-box div {
+              animation: none !important;
+            }
+            .nf-btn {
+              transition: none !important;
+            }
           }
         `}
       </style>
